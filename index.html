@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HyPer Tolkit</title>
+  <link rel="icon" type="image/png" href="baseLayout/images/newLogo.png">
+
+  <!-- Fuente académica desde Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;  /* 👈 ahora los hijos se apilan en columna */
+      align-items: center;     /* centramos horizontalmente */
+      background: #a4b0be;
+      font-family: 'Merriweather', serif;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+
+    body.loaded {
+      opacity: 1;
+    }
+
+    h1 {
+      margin: 50px 0 45px;   /* separación del grid */
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #2c3e50;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 800px);
+      grid-template-rows: repeat(2, 325px);
+      gap: 30px;
+    }
+
+    .grid a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.869);
+      border-radius: 12px;
+      transition: transform 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grid a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.206);
+    }
+
+    .grid span {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 15px 0;
+      border-radius: 0;
+      z-index: 1;
+    }
+
+    .grid a:hover {
+      transform: scale(1.05);
+    }
+
+    /* Botones con imágenes */
+    .btn1 { background-image: url("baseLayout/images/anillos-drx.png"); }
+    .btn2 { background-image: url("baseLayout/images/goldsmitch.jpg"); background-size: 60% !important; }
+    .btn3 { background-image: url("baseLayout/images/graf.png"); background-size: cover; background-position: center; }
+    .btn4 { background-image: url("baseLayout/images/abx32.png"); background-size: 120% !important; background-position: 40% 50% !important; background-repeat: no-repeat !important; }
+  </style>
+</head>
+<body>
+  <h1>Welcome to HyPer Tolkit</h1>
+  <div class="grid">
+    <a href="tolerance.html" class="btn1"><span>Tolerance Factor</span></a>
+    <a href="searchInRange.html" class="btn2"><span>Ion range finder</span></a>
+    <a href="graf.html" class="btn3"><span>Data visualization</span></a>
+    <a href="dataTable.html" class="btn4"><span>Data base query</span></a>
+  </div> 
+
+  <script>
+    window.addEventListener("load", () => {
+      document.body.classList.add("loaded");
+    });
+  </script>
+</body>
+</html>

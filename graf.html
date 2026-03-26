@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="baseLayout/images/newLogo.png">
+  <title>HyPer Tolkit</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="grafContent/style.css">
+</head>
+<script>
+  window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+  });
+</script>
+<body>
+  <!-- HEADER -->
+  <div id="header"></div>
+
+  <div class="main-container">
+    <div class="containerDatosEntrada">
+      <h1>Data visualization</h1>
+      <br>
+        <p><strong>Select grouping:</strong> use the Group by menu to organize data points by cation or anion.</p>
+        <p><strong>Control datasets:</strong> upload new datasets or remove existing ones with the provided buttons. You can hide or display groups of points as needed.</p>
+        <p><strong>Adjust the axes:</strong> define minimum and maximum values for both axes to zoom into specific regions of interest. Apply or reset the scale at any time.</p>
+        <p><strong>Add custom points:</strong> enter a name, globularity (X), tolerance factor (Y), and choose visual properties such as color, size, and shape.</p>
+        <p><strong>Manage custom data:</strong> edit or delete previously added custom points directly in the table. Use Clean manual points to remove all at once.</p>
+        <p><strong>Export results:</strong> download the graph as a .png image or export the custom points as a .csv file for further analysis.</p>
+
+      <br><br>
+      <hr>
+      <br>
+
+
+      <div id="groupSelector">
+        <label for="groupBy">Group by:</label>
+        <select id="groupBy">
+          <option value="anion">Anion</option>
+          <option value="cationB">Cation B</option>
+        </select>
+      </div>
+
+      <!-- Gráfico -->
+      <div id="chart-container">
+        <canvas id="myChart"></canvas>
+      </div>
+
+      <!-- Escalas -->
+      <div id="axisControl">
+        <form class="axis-inline">
+          <div class="axis-title">Scale:</div>
+          <div class="axis-inputs">
+            <label for="xMin">X min:</label>
+            <input type="number" id="xMin" step="0.1">
+            <label for="xMax">X max:</label>
+            <input type="number" id="xMax" step="0.1">
+            <label for="yMin">Y min:</label>
+            <input type="number" id="yMin" step="0.1">
+            <label for="yMax">Y max:</label>
+            <input type="number" id="yMax" step="0.1">
+          </div>
+          <div class="axis-buttons">
+            <button type="button" id="applyAxis" class="btn-modern primary">Apply</button>
+            <button type="button" id="resetAxis" class="btn-modern secondary">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tabla -->
+      <h3>Custom points</h3>
+      <table class="table-styled">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Globularity (X)</th>
+            <th>TF (Y)</th>
+            <th>Color</th>
+            <th>Size</th>
+            <th>Shape</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="userPointsTableBody"></tbody>
+      </table>
+
+      <!-- Formulario añadir punto -->
+      <form id="addUserPointForm">
+        <h3>Add new data</h3>
+        <div>
+          <label>Name:</label>
+          <input type="text" id="newPointName" required>
+        </div>
+        <div>
+          <label>Globularity (X):</label>
+          <input type="number" step="0.0001" id="newPointX" required>
+        </div>
+        <div>
+          <label>Tolerance (Y):</label>
+          <input type="number" step="0.0001" id="newPointY" required>
+        </div>
+        <div>
+          <label>Color:</label>
+          <input type="color" id="newPointColor" value="#ff0000">
+        </div>
+        <div>
+          <label>Size:</label>
+          <input type="number" id="newPointSize" value="5" min="1" max="20">
+        </div>
+        <div>
+          <label>Shape:</label>
+          <select id="newPointShape">
+            <option value="circle">●</option>
+            <option value="rect">■</option>
+            <option value="triangle">▲</option>
+            <option value="star">★</option>
+            <option value="cross">+</option>
+            <option value="crossRot">✕</option>
+          </select>
+        </div>
+        <button type="submit">Add point</button>
+      </form>
+
+      <!-- Botones generales -->
+      <div id="btns-container">
+        <button id="addDataButton">Upload / Quit from data base</button>
+        <button id="cleanPoints">🧹 Clean manual points</button>
+        <button id="downloadGrafpng">⬇️ Download Graph .png</button>
+        <button id="downloadCSV">⬇️ Download CSV (manual points)</button>
+      </div>
+    </div>
+
+    <!-- ___ *** ASIDE *** ___ -->
+    <div id="aside"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+  <!-- JS -->
+  <script src="baseLayout/scripts/layoutLoader.js"></script>
+  <script type="module" src="grafContent/script.js"></script>
+</body>
+</html>

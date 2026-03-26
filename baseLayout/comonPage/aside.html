@@ -1,0 +1,133 @@
+<style>
+    .version-details summary {
+        font-weight: bold;
+        font-size: 1em; /* Un poco más grande para el título de la versión */
+        color: rgb(57, 57, 57); /*O el color que desees para el título */
+        cursor: pointer;
+        padding: 8px 0; /* Espaciado alrededor del título */
+        outline: none; /* Quita el contorno al hacer clic en algunos navegadores */
+        list-style: none; /* Oculta el triángulo por defecto del summary */
+        position: relative;
+        /* Puedes añadir un icono personalizado si quieres */
+    }
+    
+    .version-details ul li {
+        text-align: justify;
+        margin-right: 6px;
+    }
+
+    /* Estilo para el icono desplegable */
+    .version-details summary::-webkit-details-marker {
+        display: none; /* Oculta el marcador de flecha en WebKit (Chrome, Safari) */
+    }
+
+    .version-details summary::before {
+        content: '▶'; /* Triángulo a la derecha por defecto */
+        display: inline-block;
+        margin-right: 8px;
+        transition: transform 0.2s ease-in-out;
+        size: 1px;
+    }
+
+    .version-details[open] summary::before {
+        content: '▼'; /* Triángulo hacia abajo cuando está abierto */
+        transform: rotate(90deg); /* Opcional: rotar para que apunte hacia abajo si se usa la flecha lateral */
+    }
+
+    .version-details ul {
+        margin-left: 20px; /* Indentación para los elementos de la lista */
+        padding-left: 0;
+        list-style-type: disc; /* Vuelve a poner los puntos de lista si los quieres */
+        color: gray; /* El color de tu párrafo original */
+        line-height: 1.5; /* Altura de línea para la legibilidad */
+    }
+
+    .version-details ul li {
+        margin-bottom: 5px;
+        background-color: transparent; /* No queremos el fondo y borde de .mi-lista li aquí */
+        padding: 0;
+        border-left: none;
+        font-size: 1em; /* Restaura el tamaño de fuente si fue afectado */
+        font-family: inherit; /* Hereda la fuente del aside */
+    }
+
+    /* Estilo para el párrafo envolvente de la lista de versiones */
+    #listaGuardado {
+        margin-left: 10px;
+        margin-right: 15px; 
+        text-align: justify;
+        color: gray; /* Aplica el color gris al texto general */
+        font-style: italic;
+    }
+
+    .logo-small {
+        width: 100px;      /* o usa height si prefieres controlar la altura */
+        display: block;    /* asegura que no se desborde */
+        border-radius: 15%;
+        margin: 0 auto;    /* lo centra en su contenedor */
+        margin-bottom: 10px; /* espacio debajo del logo */
+    }
+
+</style>
+
+
+<aside>
+    <h2> Index</h2>
+    <a href="tolerance.html">Tolerance Factor</a>
+    <a href="searchInRange.html">Ion range finder</a>
+    <a href="graf.html">Data visualization</a>
+    <a href="dataTable.html">Data base query</a>
+
+    <br><hr>
+    
+    <h2>Updates</h2>
+    <div id="listaGuardado" style="margin-left: 10px; margin-right: 15px;">
+        <details class="version-details">
+            <summary>HyperTolkit 4.0</summary>
+            <ul>
+                <li>New presentation page</li>
+                <li>Modernization of the entire visual design, including layout, color schemes, and buttons.</li>
+                <li>Development of the “Ion range finder” functionality.</li>
+                <li>Implementation of tools to enhance accessibility (plotting, downloading, and clearing graphs).</li>
+                <li>Updating of descriptions for improved clarity and accuracy.</li>
+                <li>Code cleanup and resolution of page loading issues related to Select2.</li>
+            </ul>
+        </details>
+        <details class="version-details">
+            <summary>HyperTolkit 3.2</summary>
+            <ul>
+                <li>Renaming of PeroWeb to HyperTolkit to establish a clearer project identity.</li>
+                <li>
+                Introduction of a new logo aligned with the updated branding (old logo: 
+                <img src="baseLayout/images/peroWeb-icon.jpg" alt="Old Icon" style="width:35px; vertical-align:middle; border-radius: 45%;">
+                ).
+                </li>
+                <img src="baseLayout/images/peroWeb-logo.png" alt="Old Logo" class="logo-small">
+                <li>Final implementation of the plotting functionality, ensuring stable and complete visualization features.</li>
+                <li>Development of exposed databases to improve access and management of experimental data.</li>
+                <li>Removal of all login and user-related functionalities, replaced with local storage for a simpler workflow.</li>
+                <li>Addition of expandable update sections to improve navigation and usability of the interface.</li>
+            </ul>
+        </details>
+
+        <details class="version-details">
+            <summary>PeroWeb 2.1</summary>
+            <ul>
+                <li>Implementation of registration, login, and data saving.</li>
+                <li>Introduction of the database (after this eliminated).</li>
+                <li>Reorganization and generalization of project files.</li>
+                <li>Improvements in everything and final design.</li>
+                <li>Start of the graphs page. :)</li>
+            </ul>
+        </details>
+
+        <details class="version-details">
+            <summary>PeroWeb 1.1</summary>
+            <ul>
+                <li>Fixed calculation error in tolerance.</li>
+                <li>Added calculation details and operations.</li>
+                <li>Design adjustments for mobile devices (out of date). </li>
+            </ul>
+        </details>
+    </div>
+</aside>
